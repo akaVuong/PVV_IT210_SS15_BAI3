@@ -1,0 +1,30 @@
+PHÂN TÍCH & THIẾT KẾ
+1. Input (từ URL)
+
+Ví dụ URL: /orders?page=1&size=10&status=DELIVERED&sortBy=createdAt&direction=desc
+Các tham số:
+page -> số trang (int)
+size -> số bản ghi / trang (int)
+status -> trạng thái đơn (String / Enum)
+sortBy -> field sắp xếp (createdAt, totalPrice)
+direction -> asc / desc
+
+2. Output (Model -> View)
+Controller trả về:
+model.addAttribute("orders", pageData.getContent());
+model.addAttribute("currentPage", pageData.getNumber());
+model.addAttribute("totalPages", pageData.getTotalPages());
+model.addAttribute("status", status);
+model.addAttribute("sortBy", sortBy);
+model.addAttribute("direction", direction);
+
+3. Giải pháp sử dụng
+Spring Data JPA:
+Page<T> -> chứa dữ liệu + metadata
+Pageable -> phân trang + sort
+Sort -> sắp xếp
+
+4. Luồng xử lý
+Browser (URL params) -> Controller (nhận param) -> Service (validate + xử lý bẫy)
+-> Repository (query bằng Pageable) -> Service (trả Page) -> Controller (add Model)
+-> View (Thymeleaf/JSP)
